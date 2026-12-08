@@ -1,3 +1,11 @@
-.netlify
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.venv/
+venv/
+env/
+.env
 .DS_Store
 Thumbs.db
+*.log
