@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>SATARK — 60-Second Chaos Engine | Team Segfault Sena</title>
+  <link rel="icon" href="/static/logo.png" />
+  <link rel="manifest" href="/static/manifest.json" />
+  <link rel="stylesheet" href="/static/styles.css?v=13" />
+</head>
+<body>
+  <!-- Full-Screen Red Alert Overlay (Panic > 70%) -->
+  <div id="redAlertOverlay" class="red-alert-overlay hidden" aria-hidden="true">
+    <div class="red-alert-banner" data-i18n="redAlertBanner">🚨 CRITICAL PANIC ALERT (&gt;70%) — STABILIZE IMMEDIATELY! 🚨</div>
+  </div>
+
+  <div id="app" class="app-shell">
+    <!-- Persistent Top Brand & Safety Strip -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="/static/logo.png" alt="Segfault Sena" class="brand-logo" />
+        <div>
+          <div class="brand-title">SATARK <span class="brand-sub" data-i18n="brandSub">• Trinetra Engine</span></div>
+          <div class="brand-team" data-i18n="brandTeam">Team Segfault Sena • Zero-Login Ephemeral Drill</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="fiction-badge" data-i18n="fictionBadge">SIMULATION — FICTIONAL</span>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="bn">বাংলা</button>
+          <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+        </div>
+        <button id="muteBtn" class="icon-btn" title="Toggle Sound & Haptics">🔊 Sound On</button>
+      </div>
+    </header>
+
+    <!-- One-tap Browser Audio Unlock Hint -->
+    <div id="audioUnlockHint" class="audio-hint hidden">
+      🔇 Tap anywhere (or click here) to enable War Siren, Audio &amp; Haptics
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- SCREEN 1: HOME (Create or Join) -->
+    <main id="homeScreen" class="screen hidden">
+      <section class="hero-card">
+        <h1 data-i18n="heroTitle">60-Second Crisis &amp; Rumour Triage Game</h1>
+        <p data-i18n="heroSub">Spot fake forwards, cross-check glitched signals with teammates, send scarce aid to real emergencies, and watch everything self-destruct.</p>
+      </section>
+
+      <div class="home-grid">
+        <section class="panel">
+          <h2 data-i18n="step1Title">1. Pick Emergency Mode</h2>
+          <div id="modeList" class="mode-grid"></div>
+
+          <!-- 10-Second Custom Drill Builder -->
+          <div id="customBuilder" class="custom-box hidden">
+            <div class="custom-head">
+              <h3 data-i18n="customBuilderTitle">⚡ 10-Second Custom Drill Builder</h3>
+              <div class="preset-chips">
+                <button type="button" class="preset-chip" data-preset="crowd" data-i18n="presetCrowd">Crowd Surge</button>
+                <button type="button" class="preset-chip" data-preset="rail" data-i18n="presetRail">Train Derailment</button>
+                <button type="button" class="preset-chip" data-preset="cyber" data-i18n="presetCyber">Cyber Leak</button>
+              </div>
+            </div>
+            <label><span data-i18n="customTitleLbl">Scenario Title</span>
+              <input id="customTitle" type="text" data-i18n-ph="customTitlePh" placeholder="e.g. College Fest Crowd Surge" maxlength="48" />
+            </label>
+            <label><span data-i18n="customZonesLbl">4 Zones (comma-separated)</span>
+              <input id="customZones" type="text" data-i18n-ph="customZonesPh" placeholder="Main Gate, Power Relay, Medical Tent, East Exit" />
+            </label>
+            <label><span data-i18n="customResLbl">3 Resources (comma-separated)</span>
+              <input id="customResources" type="text" data-i18n-ph="customResPh" placeholder="Security Squad, Ambulance, Barrier Team" />
+            </label>
+          </div>
+
+          <div class="diff-section">
+            <h3 data-i18n="diffHeading">Triage Difficulty</h3>
+            <div id="difficultyList" class="diff-grid">
+              <button type="button" class="diff-card selected" data-diff="cadet">
+                <div class="diff-name"><span data-i18n="cadetName">🟢 Cadet</span> <span class="diff-tag" data-i18n="cadetTag">Direct Source</span></div>
+                <div class="diff-desc" data-i18n="cadetDesc">Clear Police vs WhatsApp labels — fast &amp; easy to learn</div>
+              </button>
+              <button type="button" class="diff-card" data-diff="detective">
+                <div class="diff-name"><span data-i18n="detectiveName">🔍 Detective</span> <span class="diff-tag" data-i18n="detectiveTag">Clue-Only</span></div>
+                <div class="diff-desc" data-i18n="detectiveDesc">Neutral sources! Spot fakes using the 1-line Clue &amp; Zone Map</div>
+              </button>
+            </div>
+          </div>
+
+          <button id="createRoomBtn" class="primary-btn full-btn" data-i18n="createRoomBtn">⚡ Create 60s Chaos Room</button>
+        </section>
+
+        <section class="panel join-panel">
+          <h2 data-i18n="step2Title">2. Join With Room Code</h2>
+          <div class="join-row">
+            <input id="joinCodeInput" type="text" maxlength="6" data-i18n-ph="joinPh" placeholder="ENTER CODE" autocomplete="off" />
+            <button id="joinCodeBtn" class="secondary-btn" data-i18n="joinBtn">Join</button>
+            <button id="scanQrBtn" class="secondary-btn" type="button" title="Scan Room QR from phone" data-i18n="scanQrBtn">📷 Scan QR</button>
+          </div>
+
+          <div class="rules-mini">
+            <h3 data-i18n="howToTitle">How to Play in 2 Seconds</h3>
+            <div class="guide-steps">
+              <div class="g-step"><span class="g-num">1</span><span data-i18n-html="guide1"><strong>Trust &amp; Needs Check:</strong> Official (<em>Police / Sensor • Now</em>) → Send matching <strong>🎯 NEEDS</strong> aid (<strong>+20</strong>). <em>WhatsApp / Audio / Anon / Old / Repeat</em> → <strong>🚫 Fake / Dup</strong> (<strong>+15</strong>).</span></div>
+              <div class="g-step"><span class="g-num">2</span><span data-i18n-html="guide2"><strong>Compromised Signal Twist:</strong> 1 random player sees a fake report as <em>Police Verified</em>—cross-check with teammates! Catching it = <strong>+25</strong>!</span></div>
+              <div class="g-step"><span class="g-num">3</span><span data-i18n-html="guide3"><strong>Chain &amp; Dual Storms:</strong> Ignore upstream relay for 15s → downstream turns <strong>CRITICAL (2×)</strong>! Expect <strong>2 Surprise Chaos Storms</strong> (14–22s &amp; 34–44s).</span></div>
+            </div>
+
+            <div class="winloss-box">
+              <div class="wl-item wl-win">
+                <span class="wl-badge" data-i18n="winBadge">🏆 WIN • MISSION STABILIZED</span>
+                <span id="winCondText" data-i18n-html="winDesc">Finish 60s with <strong>Stability ≥ 60%</strong> (Panic ≤ 40%) &amp; <strong>Score ≥ 70</strong></span>
+              </div>
+              <div class="wl-item wl-loss">
+                <span class="wl-badge" data-i18n="lossBadge">💥 LOSS • CHAOS OVERLOAD</span>
+                <span id="lossCondText" data-i18n-html="lossDesc"><strong>Panic hits 100%</strong> early, or finish with <strong>Stability &lt; 60%</strong> / <strong>Score &lt; 70</strong></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- SCREEN 2: ROOM LOBBY -->
+    <main id="lobbyScreen" class="screen hidden">
+      <div class="lobby-grid">
+        <section class="panel">
+          <div class="room-header-row">
+            <div>
+              <span class="tag-pill" id="lobbyModeBadge">FLASH FLOOD</span>
+              <span class="tag-pill green" id="lobbyDiffBadge">🟢 CADET</span>
+              <h2><span data-i18n="roomWord">Room</span> <span id="lobbyRoomCode" class="mono accent-text">------</span></h2>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="tag-pill green" id="lobbyYouBadge">You: Unit-1</span>
+              <button id="lobbyBackBtn" class="back-btn" title="Back to Home" data-i18n="backBtn">← Back</button>
+            </div>
+          </div>
+          <p class="muted" id="lobbyModeTagline"></p>
+
+          <div class="share-box">
+            <div class="qr-wrap" id="lobbyQrWrap" title="Tap to enlarge QR for phone scan">
+              <img id="lobbyQrImg" alt="Scan QR to join" />
+              <div class="qr-caption" data-i18n="qrCaption">📱 Scan on phone (Tap to zoom)</div>
+            </div>
+            <div class="share-actions">
+              <label data-i18n="inviteLabel">Single-Link Invite (Zero Login)</label>
+              <div class="link-row">
+                <input id="lobbyLinkInput" type="text" readonly />
+                <button id="copyLinkBtn" class="secondary-btn" data-i18n="copyBtn">Copy</button>
+              </div>
+              <button id="openTabBtn" class="ghost-btn" data-i18n="openTabBtn">➕ Open 2nd Player Tab (Test Multiplayer)</button>
+              <button id="addBotBtn" class="ghost-btn" type="button" data-i18n="addBotBtn">🤖 Add AI Bot Teammate</button>
+            </div>
+          </div>
+
+          <button id="startGameBtn" class="primary-btn full-btn" data-i18n="startBtn">🚀 START 60s CHAOS</button>
+        </section>
+
+        <section class="panel">
+          <h3><span data-i18n="connectedUnits">Connected Units</span> (<span id="lobbyPlayerCount">1</span>/4)</h3>
+          <div class="role-box">
+            <div class="role-head" data-i18n="roleTitle">🎖️ Pick Your Squad Role</div>
+            <div id="rolePicker" class="role-picker">
+              <button type="button" class="role-btn active" data-role="scout" data-i18n="roleScout">🔭 Scout (+3 Verify)</button>
+              <button type="button" class="role-btn" data-role="dispatcher" data-i18n="roleDispatcher">🚑 Dispatcher (6s CD)</button>
+              <button type="button" class="role-btn" data-role="analyst" data-i18n="roleAnalyst">🕵️ Analyst (+5 Fake)</button>
+            </div>
+          </div>
+          <div id="lobbyPlayersList" class="players-list"></div>
+          <div class="rules-mini">
+            <h3 data-i18n="beforeStartTitle">Before You Start</h3>
+            <ul>
+              <li data-i18n-html="before1"><strong>First-Come Lock:</strong> If two players click the same resource, first click locks it!</li>
+              <li data-i18n-html="before2"><strong>Compromised Signal:</strong> 1 player's screen may glitch a fake card as <em>Police Verified</em>—cross-check before sending!</li>
+              <li data-i18n-html="before3"><strong>Panic &gt; 70%:</strong> War siren + Red Alert triggers across all active screens.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- SCREEN 3: ACTIVE 60-SECOND CHAOS BOARD -->
+    <main id="gameScreen" class="screen hidden">
+      <!-- Top HUD -->
+      <section class="hud-bar">
+        <div class="hud-stat timer-box" id="timerBox">
+          <div class="hud-label" data-i18n="timeLeftLbl">TIME LEFT</div>
+          <div class="hud-val mono" id="gameTimer">60s</div>
+        </div>
+        <div class="hud-stat">
+          <div class="hud-label" data-i18n="scoreLbl">SCORE</div>
+          <div class="hud-val mono accent-text" id="gameScore">0</div>
+        </div>
+        <div class="hud-meter">
+          <div class="meter-labels">
+            <span><span data-i18n="stabilityLbl">🛡️ STABILITY:</span> <strong id="stabilityPct">80%</strong></span>
+            <span><span data-i18n="panicLbl">🔥 PANIC:</span> <strong id="panicPct">20%</strong></span>
+          </div>
+          <div class="meter-track">
+            <div id="panicFill" class="meter-fill" style="width: 20%"></div>
+          </div>
+        </div>
+        <div class="hud-unit">
+          <span class="tag-pill" id="gameModePill">FLASH FLOOD</span>
+          <span class="tag-pill green" id="gameDiffPill">🟢 CADET</span>
+          <span class="tag-pill" id="streakBadge">🔥 0</span>
+          <span class="tag-pill green" id="gameYouPill">Unit-1</span>
+          <button id="gameBackBtn" class="back-btn" title="Leave Game" data-i18n="backBtn">← Back</button>
+        </div>
+      </section>
+
+      <!-- 1-Line Quick Instruction Strip -->
+      <div class="quick-hint-bar">
+        <span id="quickHintText">💡 <strong>Trusted:</strong> Police / Sensor / HQ (<em>Now</em>) → Verify &amp; send matching <strong>🎯 NEEDS</strong> aid (+20) &nbsp;|&nbsp; <strong>Fake:</strong> WhatsApp / Audio / Old / Repeat → Tap <strong>🚫 Fake / Dup</strong> (+15)</span>
+      </div>
+
+      <!-- Resource Dock -->
+      <section class="resource-dock">
+        <div class="dock-title" data-i18n="dockTitle">TEAM RESOURCES:</div>
+        <div id="resourcesList" class="resources-dock-list"></div>
+      </section>
+
+      <!-- Surprise Chaos Alert Banner -->
+      <section id="chaosBanner" class="chaos-banner hidden">
+        <div id="chaosBannerText">⚡ SURPRISE CHAOS ACTIVE!</div>
+        <div id="chaosBossWrap" class="hidden">
+          <button id="bossRespondBtn" class="boss-btn">🚨 RESPOND TOGETHER (0/2)</button>
+        </div>
+        <span id="chaosTimer" class="mono"></span>
+      </section>
+
+      <!-- Clean Shared 2-Column Workspace -->
+      <div class="game-layout">
+        <section class="cards-column">
+          <div class="cards-head">
+            <h2><span data-i18n="activeAlertsTitle">Active Alerts</span> <span id="activeCountBadge" class="count-pill">0</span></h2>
+            <button id="clearFilterBtn" class="ghost-btn hidden" data-i18n="showAllZonesBtn">Show All Zones</button>
+          </div>
+          <div id="cardsGrid" class="cards-grid"></div>
+          <div id="emptyQueueMsg" class="empty-queue hidden" data-i18n="emptyQueueMsg">
+            ✅ All current alerts handled! Next signal arriving soon...
+          </div>
+        </section>
+
+        <aside class="game-sidebar">
+          <div class="panel compact">
+            <div class="panel-head">
+              <h3 data-i18n="zoneMapTitle">Zone Map</h3>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span id="zoneFilterBadge" class="tag-pill hidden"></span>
+                <span class="muted-xs" data-i18n="clickZoneFilter">Click zone to filter</span>
+              </div>
+            </div>
+            <svg id="zoneMapSvg" viewBox="0 0 540 315" class="zone-svg">
+              <g id="zoneTerrainLayer"></g>
+              <g id="zoneOverlayLayer"></g>
+            </svg>
+            <div class="map-legend">
+              <span><i class="dot amber"></i><span data-i18n="legendActive">Active</span></span>
+              <span><i class="dot red"></i><span data-i18n="legendCritical">2× Critical</span></span>
+              <span><i class="dot green"></i><span data-i18n="legendSafe">Safe</span></span>
+              <span><span>🚤</span> <span data-i18n="legendAidSent">Aid Sent</span></span>
+            </div>
+          </div>
+
+          <div class="panel compact">
+            <div class="panel-head">
+              <h3 data-i18n="handledAlertsTitle">Handled Alerts</h3>
+              <span class="count-pill" id="handledCount">0</span>
+            </div>
+            <ul id="handledList" class="handled-list"></ul>
+          </div>
+
+          <div class="panel compact">
+            <h3 data-i18n="liveActivityTitle">Live Activity</h3>
+            <div id="latestFeedBox" class="latest-feed hidden"></div>
+            <ul id="liveFeedList" class="feed-list"></ul>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- SCREEN 4: 30s INSTANT IMPACT REVEAL -->
+    <main id="revealScreen" class="screen hidden">
+      <section class="reveal-hero" id="revealHero">
+        <div class="reveal-top">
+          <span class="tag-pill" id="revealVerdictPill">MISSION STABILIZED</span>
+          <span class="mono muted"><span data-i18n="selfDestructIn">Self-destruct in</span> <strong id="revealCountdown">30s</strong></span>
+        </div>
+        <h1 id="revealTitle">MISSION STABILIZED</h1>
+        <div class="reveal-stats">
+          <div class="r-stat"><span class="r-num" id="rScore">0</span><span class="r-lbl" data-i18n="finalScore">Final Score</span></div>
+          <div class="r-stat"><span class="r-num" id="rStability">0%</span><span class="r-lbl" data-i18n="stabilityStat">Stability</span></div>
+          <div class="r-stat"><span class="r-num" id="rSaved">0/0</span><span class="r-lbl" data-i18n="emergenciesSaved">Emergencies Saved</span></div>
+          <div class="r-stat"><span class="r-num" id="rRumours">0/0</span><span class="r-lbl" data-i18n="rumoursCaught">Rumours Caught</span></div>
+          <div class="r-stat"><span class="r-num" id="rWasted">0</span><span class="r-lbl" data-i18n="aidWasted">Aid Wasted</span></div>
+        </div>
+        <div class="reveal-actions" style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button id="copyResultBtn" class="secondary-btn" type="button" data-i18n="copyResultBtn">📋 Copy Result</button>
+          <button id="destructNowBtn" class="danger-btn" data-i18n="destructNowBtn">💣 Trigger Self-Destruct Now</button>
+          <button id="revealBackBtn" class="secondary-btn" data-i18n="backHomeBtn">← Back to Home</button>
+        </div>
+      </section>
+
+      <div class="reveal-grid">
+        <section class="panel">
+          <h2 data-i18n="mvpHeading">🏆 Round MVP &amp; Unit Leaderboard</h2>
+          <div id="mvpList" class="debrief-list"></div>
+        </section>
+
+        <section class="panel">
+          <h2 data-i18n="debriefHeading">Decision Debrief (1-Line Rationale)</h2>
+          <div id="debriefList" class="debrief-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- SCREEN 5: 10s SELF-DESTRUCT & WIPED STATE -->
+    <main id="destructScreen" class="screen hidden">
+      <section class="destruct-card">
+        <div id="destructActive">
+          <div class="destruct-icon">💣</div>
+          <h1 data-i18n="destructTitle">SELF-DESTRUCTING ROOM</h1>
+          <p class="muted" data-i18n="destructSub">Wiping all cards, scores, pings, and session state from server RAM...</p>
+          <div class="destruct-timer mono" id="destructTimer">10</div>
+        </div>
+        <div id="destructDone" class="hidden">
+          <div class="destruct-icon">✅</div>
+          <h1 data-i18n="wipedTitle">ROOM PERMANENTLY WIPED</h1>
+          <p class="muted" data-i18n="wipedSub">Zero accounts, zero database, zero history retained. Ready for a fresh unpredictable round?</p>
+          <button id="playAgainBtn" class="primary-btn" data-i18n="playAgainBtn">⚡ New Chaos Drill</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Lobby QR Zoom Modal (Smooth Zero-Shift Enlarge) -->
+  <div id="qrZoomModal" class="qr-zoom-modal" role="dialog" aria-modal="true" aria-label="Enlarged Room QR Code">
+    <div id="qrZoomCard" class="qr-zoom-card">
+      <div class="qr-zoom-top">
+        <span class="qr-zoom-code mono" id="qrZoomCode">------</span>
+        <button id="closeQrZoomBtn" class="icon-btn" type="button" data-i18n="closeBtn">✕ Close</button>
+      </div>
+      <div class="qr-zoom-frame">
+        <img id="qrZoomImg" alt="Enlarged Room QR" />
+      </div>
+      <p class="qr-zoom-hint" data-i18n="qrZoomHint">📱 Point phone camera here • Tap anywhere to close</p>
+    </div>
+  </div>
+
+  <!-- Phone / Browser QR Scanner Modal -->
+  <div id="qrScannerModal" class="qr-modal hidden" role="dialog" aria-modal="true" aria-label="Scan Room QR Code">
+    <div class="qr-modal-card">
+      <div class="qr-modal-head">
+        <h3 data-i18n="qrModalTitle">📷 Scan Room QR Code</h3>
+        <button id="closeQrModalBtn" class="icon-btn" type="button" data-i18n="closeBtn">✕ Close</button>
+      </div>
+      <div id="qrVideoWrap" class="qr-video-wrap">
+        <video id="qrVideo" playsinline muted></video>
+        <div class="qr-reticle"><span class="qr-laser"></span></div>
+      </div>
+      <p id="qrStatusMsg" class="muted-xs" data-i18n="qrAlignMsg">Align the Lobby QR code inside the frame...</p>
+      <div class="qr-modal-actions">
+        <input id="qrPhotoInput" type="file" accept="image/*" capture="environment" class="hidden" />
+        <button id="qrPhotoBtn" class="primary-btn" type="button" data-i18n="qrPhotoBtn">📸 Open Camera &amp; Scan QR</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/jsqr.js?v=1"></script>
+  <script src="/static/i18n.js?v=8"></script>
+  <script src="/static/app.js?v=15"></script>
+</body>
+</html>

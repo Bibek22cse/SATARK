@@ -1,0 +1,220 @@
+{
+  "modes": {
+    "flood": {
+      "id": "flood",
+      "name": "Flash Flood",
+      "tagline": "River surge & bridge washouts",
+      "accent": "#38bdf8",
+      "resources": [
+        { "id": "boat-1", "name": "Boat-1", "icon": "🚤", "type": "boat", "type_label": "🚤 Rescue Boat" },
+        { "id": "boat-2", "name": "Boat-2", "icon": "🚤", "type": "boat", "type_label": "🚤 Rescue Boat" },
+        { "id": "med-1", "name": "Med-Kit", "icon": "🏥", "type": "med", "type_label": "🏥 Med-Kit" }
+      ],
+      "zones": [
+        { "id": "z1", "name": "Bridge-2", "x": 90, "y": 80 },
+        { "id": "z2", "name": "Power Grid", "x": 260, "y": 65 },
+        { "id": "z3", "name": "Hospital", "x": 260, "y": 175 },
+        { "id": "z4", "name": "East Ghat", "x": 420, "y": 120 }
+      ],
+      "routes": [
+        ["z1", "z2"],
+        ["z2", "z3"],
+        ["z2", "z4"],
+        ["z1", "z3"]
+      ],
+      "chain_pair": {
+        "upstream_zone": "z2",
+        "downstream_zone": "z3",
+        "upstream_claim": "Substation flooding now",
+        "upstream_need": "boat",
+        "upstream_clue": "Grid load dropped 40% + water sensor tripped",
+        "escalated_claim": "POWER OUT! Hospital ICU (2x aid)"
+      },
+      "genuine_claims": [
+        { "text": "12 trapped on overpass", "need": "boat", "clue": "3 live GPS pins + drone thermal lock" },
+        { "text": "Clinic water rising fast", "need": "med", "clue": "Floor moisture sensor + nurse radio call" },
+        { "text": "School bus stuck in surge", "need": "boat", "clue": "Bus GPS halted at 0 km/h + driver beacon" },
+        { "text": "Injured elders need care", "need": "med", "clue": "Ward triage ping + 2 paramedics near" }
+      ],
+      "rumour_claims": [
+        { "text": "DAM BURST! City drowning!", "need": "boat", "clue": "Dam telemetry: Steady 18% spillway load" },
+        { "text": "All boats cancelled!", "need": "boat", "clue": "Dock GPS: Boat-1 & Boat-2 actively cruising" },
+        { "text": "Toxic spill in river!", "need": "med", "clue": "Attached photo EXIF dated 2023 archive" },
+        { "text": "Bridge-99 gone — flee!", "need": "boat", "clue": "Map check: No Bridge-99 exists in sector" }
+      ],
+      "duplicate_templates": [
+        "Repeat: help needed at {zone}",
+        "Re-post: crowd at {zone}"
+      ],
+      "detective_dup_templates": [
+        "Crowd update waiting at {zone}",
+        "More callers near {zone} bank"
+      ],
+      "detective_sources": ["Citizen Call", "Local Relay", "Field Audio", "District Wire", "Patrol Desk", "Volunteer Tip"],
+      "verified_sources": ["Police Control", "River Sensor", "District HQ"],
+      "red_flag_sources": ["WhatsApp Forward", "Unverified Audio", "3h Stale Post", "Anon Forward"]
+    },
+    "fire": {
+      "id": "fire",
+      "name": "Campus Fire",
+      "tagline": "Smoke spread & block evacuation",
+      "accent": "#f97316",
+      "resources": [
+        { "id": "fire-1", "name": "Fire Truck", "icon": "🚒", "type": "fire", "type_label": "🚒 Fire Truck" },
+        { "id": "amb-1", "name": "Ambulance", "icon": "🚑", "type": "amb", "type_label": "🚑 Ambulance" },
+        { "id": "bus-1", "name": "Evac Bus", "icon": "🚌", "type": "bus", "type_label": "🚌 Evac Bus" }
+      ],
+      "zones": [
+        { "id": "z1", "name": "Chem Lab", "x": 95, "y": 75 },
+        { "id": "z2", "name": "Switchroom", "x": 255, "y": 70 },
+        { "id": "z3", "name": "Hostel-B", "x": 255, "y": 175 },
+        { "id": "z4", "name": "Main Gate", "x": 415, "y": 125 }
+      ],
+      "routes": [
+        ["z1", "z2"],
+        ["z2", "z3"],
+        ["z2", "z4"],
+        ["z1", "z4"]
+      ],
+      "chain_pair": {
+        "upstream_zone": "z2",
+        "downstream_zone": "z3",
+        "upstream_claim": "Smoke in Switchroom",
+        "upstream_need": "fire",
+        "upstream_clue": "Breaker temp sensor spiked above 90°C",
+        "escalated_claim": "BLACKOUT! Hostel-B (2x aid)"
+      },
+      "genuine_claims": [
+        { "text": "8 trapped near lab fire", "need": "fire", "clue": "CO2 alarm active + thermal cam spike" },
+        { "text": "Burns at west stairs", "need": "amb", "clue": "First-aid pull cord + CCTV motion match" },
+        { "text": "80 waiting at assembly", "need": "bus", "clue": "Hostel warden headcount synced live" },
+        { "text": "Blocked exit needs clear", "need": "fire", "clue": "Corridor smoke detector triggered 4s ago" }
+      ],
+      "rumour_claims": [
+        { "text": "Use lifts to escape!", "need": "bus", "clue": "Fire protocol: Lifts auto-lock in fire alarm" },
+        { "text": "Gates welded shut!", "need": "bus", "clue": "Turnstile sensor shows gates open now" },
+        { "text": "10 cylinders exploded!", "need": "fire", "clue": "Acoustic log: Zero blast spikes recorded" },
+        { "text": "Fire brigade turned back!", "need": "amb", "clue": "GPS beacon: Fire Truck inside gate" }
+      ],
+      "duplicate_templates": [
+        "Repeat: smoke at {zone}",
+        "Old clip from {zone}"
+      ],
+      "detective_dup_templates": [
+        "Smoke update reported at {zone}",
+        "Students calling from {zone}"
+      ],
+      "detective_sources": ["Student Call", "Campus Desk", "Field Audio", "Hall Relay", "Security Tip", "Local Feed"],
+      "verified_sources": ["Smoke Sensor #4", "Campus Security", "Fire Radio"],
+      "red_flag_sources": ["WhatsApp Forward", "Unverified Audio", "2h Stale Story", "Anon Rumour"]
+    },
+    "blackout": {
+      "id": "blackout",
+      "name": "Hospital Blackout",
+      "tagline": "Grid failure & ward triage",
+      "accent": "#a855f7",
+      "resources": [
+        { "id": "gen-1", "name": "Generator", "icon": "🔋", "type": "gen", "type_label": "🔋 Generator" },
+        { "id": "icu-1", "name": "ICU Van", "icon": "🚐", "type": "icu", "type_label": "🚐 ICU Van" },
+        { "id": "tech-1", "name": "Tech Team", "icon": "🛠️", "type": "tech", "type_label": "🛠️ Tech Team" }
+      ],
+      "zones": [
+        { "id": "z1", "name": "Transformer", "x": 90, "y": 85 },
+        { "id": "z2", "name": "Server Room", "x": 255, "y": 65 },
+        { "id": "z3", "name": "ICU Ward-3", "x": 255, "y": 175 },
+        { "id": "z4", "name": "Blood Bank", "x": 420, "y": 120 }
+      ],
+      "routes": [
+        ["z1", "z2"],
+        ["z2", "z3"],
+        ["z1", "z3"],
+        ["z3", "z4"]
+      ],
+      "chain_pair": {
+        "upstream_zone": "z2",
+        "downstream_zone": "z3",
+        "upstream_claim": "Server battery under 15%",
+        "upstream_need": "tech",
+        "upstream_clue": "UPS BMS log: 12% charge — auto-cutoff near",
+        "escalated_claim": "MONITORS OFF! ICU-3 (2x aid)"
+      },
+      "genuine_claims": [
+        { "text": "Cold storage needs power", "need": "gen", "clue": "Vaccine chiller temp climbed +4°C" },
+        { "text": "2 patients need transfer", "need": "icu", "clue": "Bed monitor alert + duty doctor signoff" },
+        { "text": "Floor-2 breaker tripped", "need": "tech", "clue": "Panel load meter dropped to 0A live" },
+        { "text": "Ward-1 backup power low", "need": "gen", "clue": "Diesel fuel probe reads 11% left" }
+      ],
+      "rumour_claims": [
+        { "text": "ZERO oxygen left! Flee!", "need": "icu", "clue": "Bulk O2 tank pressure reads 78% normal" },
+        { "text": "Cyberattack wiped records!", "need": "tech", "clue": "Air-gapped backup checksum verified clean" },
+        { "text": "Ambulances sent 40km away!", "need": "icu", "clue": "Bay cam shows ICU Van parked outside" },
+        { "text": "Unplug all ventilators!", "need": "gen", "clue": "ICU battery rails hold 4h reserve charge" }
+      ],
+      "duplicate_templates": [
+        "Repeat: lights out at {zone}",
+        "2nd call about {zone}"
+      ],
+      "detective_dup_templates": [
+        "Power complaint raised at {zone}",
+        "Floor note: lights out at {zone}"
+      ],
+      "detective_sources": ["Ward Desk", "Nurse Relay", "Maintenance", "Caller Line", "Floor Radio", "Pager Feed"],
+      "verified_sources": ["BMS Telemetry", "Duty Matron", "Biomedical"],
+      "red_flag_sources": ["WhatsApp Forward", "Unverified Audio", "Old Notice", "Anon Tweet"]
+    },
+    "quake": {
+      "id": "quake",
+      "name": "Highway Quake",
+      "tagline": "Aftershocks & route blockage",
+      "accent": "#eab308",
+      "resources": [
+        { "id": "crane-1", "name": "Crane", "icon": "🏗️", "type": "crane", "type_label": "🏗️ Crane" },
+        { "id": "med-1", "name": "Trauma Team", "icon": "🚑", "type": "med", "type_label": "🚑 Trauma Team" },
+        { "id": "drone-1", "name": "Drone", "icon": "🚁", "type": "drone", "type_label": "🚁 Drone" }
+      ],
+      "zones": [
+        { "id": "z1", "name": "Overpass-4", "x": 90, "y": 80 },
+        { "id": "z2", "name": "Traffic HQ", "x": 255, "y": 70 },
+        { "id": "z3", "name": "Tunnel Mouth", "x": 255, "y": 175 },
+        { "id": "z4", "name": "Relief Camp", "x": 420, "y": 120 }
+      ],
+      "routes": [
+        ["z1", "z2"],
+        ["z2", "z3"],
+        ["z1", "z3"],
+        ["z2", "z4"]
+      ],
+      "chain_pair": {
+        "upstream_zone": "z2",
+        "downstream_zone": "z3",
+        "upstream_claim": "Signals offline — scan area",
+        "upstream_need": "drone",
+        "upstream_clue": "Tower heartbeat lost 25s ago — zero link",
+        "escalated_claim": "LANE JAMMED! Tunnel (2x aid)"
+      },
+      "genuine_claims": [
+        { "text": "3-car crash blocking lane", "need": "crane", "clue": "Live dashcam + 2 airbag eCall pings" },
+        { "text": "3 injured need extraction", "need": "med", "clue": "Paramedic SOS beacon active at mile-4" },
+        { "text": "Crack needs drone check", "need": "drone", "clue": "Pier tilt sensor shifted 1.8° live" },
+        { "text": "Debris blocking camp road", "need": "crane", "clue": "Relief convoy GPS stalled at rockslide" }
+      ],
+      "rumour_claims": [
+        { "text": "7.8 quake in 60 seconds!", "need": "drone", "clue": "Seismology check: Cannot predict to seconds" },
+        { "text": "Expressway sunk in river!", "need": "crane", "clue": "Satellite check: Highway deck fully intact" },
+        { "text": "All hospitals closed!", "need": "med", "clue": "ER desk just confirmed beds open" },
+        { "text": "Fuel tanker exploding now!", "need": "crane", "clue": "Hazmat GPS: Nearest tanker 35km away" }
+      ],
+      "duplicate_templates": [
+        "Repeat: jam at {zone}",
+        "Re-posted clip: {zone}"
+      ],
+      "detective_dup_templates": [
+        "Drivers stuck near {zone}",
+        "Traffic report logged at {zone}"
+      ],
+      "detective_sources": ["Driver Call", "Dash Relay", "Local Tip", "Booth Radio", "Highway Wire", "Rider Feed"],
+      "verified_sources": ["Highway Patrol", "Seismic Sensor", "Drone Feed"],
+      "red_flag_sources": ["WhatsApp Forward", "2023 Old Clip", "Unverified Audio", "Anon Forward"]
+    }
+  }
+}
